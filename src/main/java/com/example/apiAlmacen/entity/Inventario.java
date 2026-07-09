@@ -12,8 +12,10 @@ public class Inventario {
     @Column(name = "id_inventario")
     private int idInventario;
 
-    @Column(name = "id_producto")
-    private int idProducto;
+    // 🌟 CORRECCIÓN CRÍTICA: Quitamos referencedColumnName para que JPA resuelva automáticamente la PK de destino
+    @ManyToOne
+    @JoinColumn(name = "id_producto")
+    private Producto producto;
 
     @Column(name = "id_sucursal")
     private int idSucursal;
@@ -44,12 +46,12 @@ public class Inventario {
         this.idInventario = idInventario;
     }
 
-    public int getIdProducto() {
-        return idProducto;
+    public Producto getProducto() {
+        return producto;
     }
 
-    public void setIdProducto(int idProducto) {
-        this.idProducto = idProducto;
+    public void setProducto(Producto producto) {
+        this.producto = producto;
     }
 
     public int getIdSucursal() {

@@ -11,9 +11,8 @@ public class Producto {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer idProducto;
 
-    // Campos nuevos que te faltaban obligatoriamente:
     @Column(name = "codigo_producto", nullable = false)
-    private String codigoProducto; // o Integer, según lo definieras
+    private String codigoProducto;
 
     private String nombre;
     private String categoria;
@@ -37,16 +36,23 @@ public class Producto {
     @Column(name = "peso_kg")
     private Double pesoKg;
 
+    @Column(name = "imagen_url")
+    private String imagenUrl;
+
     @Column(name = "requiere_aprobacion_credito")
     private Boolean requiereAprobacionCredito;
 
     private Boolean activo;
 
+    // 🌟 NUEVO CAMPO: Agregado para el control de inventario de bodega
+    @Column(name = "stock")
+    private Integer stock;
+
     // --- CONSTRUCTOR ---
     public Producto() {
     }
 
-    // --- GETTERS Y SETTERS (Importante que los agregues todos) ---
+    // --- GETTERS Y SETTERS ---
     public Integer getIdProducto() { return this.idProducto; }
     public void setIdProducto(Integer idProducto) { this.idProducto = idProducto; }
 
@@ -74,20 +80,22 @@ public class Producto {
     public LocalDateTime getFechaActualizacionPrecio() { return fechaActualizacionPrecio; }
     public void setFechaActualizacionPrecio(LocalDateTime fechaActualizacionPrecio) { this.fechaActualizacionPrecio = fechaActualizacionPrecio; }
 
-    public String getFichaTecnicaUrl() {
-        return this.fichaTecnicaUrl;
-    }
+    public String getFichaTecnicaUrl() { return this.fichaTecnicaUrl; }
+    public void setFichaTecnicaUrl(String fichaTecnicaUrl) { this.fichaTecnicaUrl = fichaTecnicaUrl; }
 
-    public void setFichaTecnicaUrl(String fichaTecnicaUrl) {
-        this.fichaTecnicaUrl = fichaTecnicaUrl;
-    }
+    public Double getPesoKg() { return pesoKg; }
+    public void setPesoKg(Double pesoKg) { this.pesoKg = pesoKg; }
 
-public Double getPesoKg() { return pesoKg; }
-public void setPesoKg(Double pesoKg) { this.pesoKg = pesoKg; }
+    public String getImagenUrl() { return this.imagenUrl; }
+    public void setImagenUrl(String imagenUrl) { this.imagenUrl = imagenUrl; }
 
-public Boolean getRequiereAprobacionCredito() { return requiereAprobacionCredito; }
-public void setRequiereAprobacionCredito(Boolean requiereAprobacionCredito) { this.requiereAprobacionCredito = requiereAprobacionCredito; }
+    public Boolean getRequiereAprobacionCredito() { return requiereAprobacionCredito; }
+    public void setRequiereAprobacionCredito(Boolean requiereAprobacionCredito) { this.requiereAprobacionCredito = requiereAprobacionCredito; }
 
-public Boolean getActivo() { return activo; }
-public void setActivo(Boolean activo) { this.activo = activo; }
+    public Boolean getActivo() { return activo; }
+    public void setActivo(Boolean activo) { this.activo = activo; }
+
+    // 🌟 MÉTODOS ACCESORES NUEVOS: Esenciales para que ProductoController compile
+    public Integer getStock() { return this.stock; }
+    public void setStock(Integer stock) { this.stock = stock; }
 }
